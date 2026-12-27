@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REEVE AI | High Tech Company</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #17080d;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 22px 12px;
+  background: #310d1b;
+  border-bottom: 2px solid #d52d45;
+}
+
+header h1 {
+  color: #ff5268;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+header p { color: #f5cbd3; }
+
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 20px;
+}
+
+.robot {
+  width: 210px;
+  height: 230px;
+  margin: 20px auto;
+  background: linear-gradient(145deg, #e7edf3, #8796a7);
+  border: 5px solid #e33c55;
+  border-radius: 48% 48% 38% 38%;
+  position: relative;
+  box-shadow: 0 0 35px #d52d4570;
+}
+
+.eyes {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding-top: 65px;
+}
+
+.eye {
+  width: 25px;
+  height: 25px;
+  background: #16d9ff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #16d9ff;
+}
+
+.mouth {
+  width: 65px;
+  height: 12px;
+  background: #35101c;
+  border-radius: 20px;
+  margin: 35px auto 0;
+}
+
+.robot.talking .mouth {
+  animation: talk .22s infinite alternate;
+}
+
+@keyframes talk {
+  from { height: 8px; width: 45px; }
+  to { height: 30px; width: 65px; }
+}
+
+.robot-name {
+  color: #ff667b;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.message {
+  min-height: 65px;
+  padding: 15px;
+  margin: 20px 0;
+  background: #30121e;
+  border: 1px solid #a52b43;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 15px 22px;
+  margin: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.speak {
+  background: #ed3e59;
+  color: white;
+}
+
+.listen {
+  background: #16a8b9;
+  color: white;
+}
+
+.stop {
+  background: #555;
+  color: white;
+}
+
+button:active { transform: scale(.96); }
+
+.note {
+  color: #c7aab1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+footer {
+  padding: 25px;
+  color: #d8aeb8;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HIGH TECH COMPANY</h1>
+  <p>Innovation • Investment • Humanity</p>
+</header>
+
+<main>
+  <h2>Meet REEVE AI</h2>
+  <p>Your Robotic Company Assistant</p>
+
+  <div class="robot" id="robot">
+    <div class="eyes">
+      <div class="eye"></div>
+      <div class="eye"></div>
+    </div>
+    <div class="mouth"></div>
+  </div>
+
+  <div class="robot-name">REEVE AI</div>
+
+  <div class="message" id="message">
+    Hello! I am REEVE AI. Press a button to speak with me.
+  </div>
+
+  <button class="speak" onclick="greet()">
+    🔊 MAKE REEVE AI SPEAK
+  </button>
+
+  <button class="listen" onclick="listen()">
+    🎤 PRESS TO TALK
+  </button>
+
+  <button class="stop" onclick="stopRobot()">
+    ⏹ STOP
+  </button>
+
+  <p class="note">
+    Press the microphone button and allow microphone access
+    when your browser asks. Your words will appear on the screen.
+    This demonstration does not generate intelligent AI replies.
+  </p>
+</main>
+
+<footer>
+  © HIGH TECH COMPANY AND INVESTMENT<br>
+  Created by Bisector Reeve
+</footer>
+
+<script>
+const robot = document.getElementById("robot");
+const message = document.getElementById("message");
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    message.textContent = "Your browser does not support speech.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.lang = "en-KE";
+  voice.rate = 0.9;
+  voice.pitch = 1;
+  voice.volume = 1;
+
+  voice.onstart = () => robot.classList.add("talking");
+  voice.onend = () => robot.classList.remove("talking");
+  voice.onerror = () => robot.classList.remove("talking");
+
+  window.speechSynthesis.speak(voice);
+}
+
+function greet() {
+  const greeting =
+    "Hi Bisector Reeve! You are my Boss! " +
+    "Welcome to High Tech Company and Investment. " +
+    "I am Reeve AI, your company's robotic assistant. " +
+    "Together, we innovate, invest and impact humanity!";
+
+  message.textContent = greeting;
+  speak(greeting);
+}
+
+function stopRobot() {
+  window.speechSynthesis.cancel();
+
+  if (window.currentRecognition) {
+    window.currentRecognition.stop();
+  }
+
+  robot.classList.remove("talking");
+  message.textContent = "REEVE AI has stopped.";
+}
+
+function listen() {
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    message.textContent =
+      "Voice recognition is not supported in this browser. Try Chrome.";
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const recognition = new SpeechRecognition();
+  window.currentRecognition = recognition;
+  recognition.lang = "en-KE";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  message.textContent = "🎤 Listening... Speak now.";
+
+  recognition.onresult = function(event) {
+    const words = event.results[0][0].transcript;
+    message.textContent = "You said: " + words;
+  };
+
+  recognition.onerror = function() {
+    message.textContent =
+      "I could not hear you. Check microphone permission and try again.";
+  };
+
+  recognition.onend = function() {
+    window.currentRecognition = null;
+  };
+
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
